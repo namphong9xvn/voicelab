@@ -1,0 +1,69 @@
+name: Build EXE
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+jobs:
+  build:
+    runs-on: windows-latest
+    env:
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - name: Cai thu vien
+        run: |
+          pip install torch==2.5.1 --index-url https://download.pytorch.org/whl/cpu
+          if ($LASTEXITCODE) { exit 1 }
+          pip install -r requirements.txt
+      - name: Tai font Inter
+        run: |
+          New-Item -ItemType Directory -Force fonts | Out-Null
+          curl.exe -g -L -f -o fonts/Inter.ttf "https://github.com/google/fonts/raw/main/ofl/inter/Inter%5Bopsz%2Cwght%5D.ttf"
+          exit 0  # khong tai duoc font thi dung Segoe UI
+      - name: Dong goi EXE
+        run: >
+          pyinstaller --noconfirm --clean --onedir --windowed --name GenderSub
+          --add-data "fonts;fonts" --hidden-import PIL._tkinter_finder
+          --collect-all customtkinter --collect-all transformers --collect-all imageio_ffmpeg
+          --copy-metadata tqdm --copy-metadata regex --copy-metadata requests
+          --copy-metadata packaging --copy-metadata filelock --copy-metadata numpy
+          --copy-metadata tokenizers --copy-metadata huggingface-hub
+          --copy-metadata safetensors --copy-metadata pyyaml app.py
+      - name: Kiem tra EXE khoi dong duoc
+        run: |
+          $p = Start-Process dist/GenderSub/GenderSub.exe -ArgumentList "--selftest" -PassThru
+          if (-not $p.WaitForExit(300000)) { $p.Kill(); throw "Selftest qua thoi gian" }
+          if ($p.ExitCode -ne 0) { Get-Content dist/GenderSub/selftest.log; exit 1 }
+          Copy-Item thay_the.txt, HUONG_DAN.txt dist/GenderSub/
+      - uses: actions/upload-artifact@v7
+        with:
+          name: GenderSub-windows
+          path: dist/GenderSub
+  dub:
+    runs-on: windows-latest
+    env:
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements-dub.txt
+      - name: Dong goi EXE long tieng
+        run: >
+          pyinstaller --noconfirm --clean --onedir --windowed --name VoiceLab --icon logo.ico --add-data "logo.ico;."
+          --collect-all vieneu --collect-all sea_g2p --collect-all onnxruntime
+          --collect-all customtkinter --collect-all imageio_ffmpeg
+          --hidden-import PIL._tkinter_finder --recursive-copy-metadata vieneu dub.py
+      - name: Chay thu doc mot cau
+        run: |
+          $p = Start-Process dist/VoiceLab/VoiceLab.exe -ArgumentList "--selftest" -PassThru
+          if (-not $p.WaitForExit(900000)) { $p.Kill(); throw "Selftest qua thoi gian" }
+          if ($p.ExitCode -ne 0) { Get-Content dist/VoiceLab/selftest.log; exit 1 }
+      - uses: actions/upload-artifact@v7
+        with:
+          name: VoiceLab
+          path: dist/VoiceLab
