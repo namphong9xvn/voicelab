@@ -1,0 +1,8 @@
+numpy==1.26.4
+transformers==4.46.3
+huggingface_hub<1.0
+imageio-ffmpeg==0.5.1
+pyinstaller==6.11.1
+opencv-python-headless==4.10.0.84
+pillow==11.0.0
+customtkinter==5.2.2

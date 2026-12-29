@@ -1,0 +1,6 @@
+vieneu
+imageio-ffmpeg==0.5.1
+customtkinter==5.2.2
+pyinstaller
+opencv-python-headless
+pillow

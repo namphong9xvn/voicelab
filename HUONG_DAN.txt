@@ -1,0 +1,22 @@
+TẠO EXE TRÊN GITHUB
+1. Tạo repository mới. Giải nén, chọn TẤT CẢ (kể cả thư mục .github) rồi kéo vào trang Upload files > Commit.
+2. Nếu repo chưa có .github/workflows/build.yml: Add file > Create new file, gõ đúng tên đó (có dấu chấm đầu), dán nội dung build.yml.
+3. Tab Actions, chờ build và dub có dấu xanh. Tải 2 mục Artifacts: GenderSub-windows và VoiceLab.
+
+GENDERSUB (phụ đề)
+- Thứ tự: Sửa chữ Trung > Dọn câu trùng > Dịch sang Việt (hoặc dịch bằng ChatGPT) > Bắt đầu phân tích > Xem và sửa.
+- Sửa chữ và Dịch cần Ollama: cài từ ollama.com, chạy: ollama pull qwen3.5:9b
+- Xem và sửa: Ctrl+Enter lưu lời; phím A/B gán nhãn (chọn nhiều câu bằng Ctrl/Shift).
+- Kết quả: *_AB.srt, *_nam.srt, *_nu.srt.
+
+VOICELAB (giọng đọc)
+- Chọn sub nam, sub nữ (video nếu muốn kiểm tra), chọn giọng, bấm Tạo giọng.
+- Bấm khối trên timeline để sửa lời, Enter để đọc lại. Viền cam là câu tràn.
+- Xuất 1 file chung / Tải câu này / Tải rời tất cả câu (tên file: số câu, giọng, mốc thời gian).
+
+Lần đầu chạy cần Internet để tải mô hình AI.
+- Ghi đè sub gốc: ghi lời đã sửa và thêm/xóa câu vào file SRT gốc, bản cũ giữ ở .bak.
+- Kéo khối sang hàng kia để đổi giọng, kéo ngang để đổi thời điểm, kéo mép phải để đổi tốc độ. Chuột phải: chèn/xóa câu. Ctrl+Z: hoàn tác.
+- Kéo mép trái/phải khối để đổi mốc thời gian, hoặc sửa ô mốc thời gian rồi Enter.
+- Space: phát/tạm dừng từ con trỏ. Bấm thước thời gian để đặt con trỏ.
+- Một tốc độ chung cho cả tập; câu tràn thì rút gọn lời hoặc tăng tốc độ chung.
